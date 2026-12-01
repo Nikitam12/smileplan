@@ -16,6 +16,20 @@
     <script type="module" crossorigin src="/smileplan/assets/index-ios4.js"></script>
     <link rel="stylesheet" crossorigin href="/smileplan/assets/index-DQE2z3t7.css">
     <link rel="stylesheet" href="/smileplan/assets/ios-v2.css">
+    <script>
+      (function () {
+        function syncVvh() {
+          var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+          document.documentElement.style.setProperty("--sp-vvh", h + "px");
+        }
+        syncVvh();
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", syncVvh);
+          window.visualViewport.addEventListener("scroll", syncVvh);
+        }
+        window.addEventListener("resize", syncVvh);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

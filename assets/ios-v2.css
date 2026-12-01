@@ -622,3 +622,43 @@ summary,
     opacity: 1;
   }
 }
+
+
+/* ---------- Модалка новой записи: кнопки всегда видны ---------- */
+.sp-appt-modal,
+.sp-sheet {
+  max-height: min(92dvh, 92vh);
+}
+.sp-appt-modal-body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.sp-appt-modal-actions,
+.sp-modal-actions {
+  background: #fff;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+
+@media (max-width: 767px) {
+  /* нижний лист не уходит под home-indicator и клавиатуру */
+  .fixed.inset-0.items-center {
+    align-items: flex-end;
+    padding: 0 !important;
+  }
+  .fixed.inset-0.items-center > div.sp-appt-modal,
+  .fixed.inset-0.items-center > div.sp-sheet,
+  .fixed.inset-0.items-center > .sp-appt-modal,
+  .fixed.inset-0.items-center > .sp-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    border-radius: 20px 20px 0 0 !important;
+    max-height: min(92dvh, 92vh) !important;
+  }
+  /* если открыта клавиатура — опираемся на visualViewport через JS-переменную */
+  .sp-appt-modal,
+  .sp-sheet {
+    max-height: min(92dvh, var(--sp-vvh, 92dvh)) !important;
+  }
+}
